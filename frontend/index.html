@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+  </head>
+  <body>
+    <div id="root">
+      <div style="padding: 20px; font-family: sans-serif; text-align: center;">
+        <h2 style="color: #e44d26;">Błąd ładowania: Używasz niewłaściwego protokołu</h2>
+        <p>Wygląda na to, że otworzyłeś plik bezpośrednio z dysku (<code>file://</code>).</p>
+        <p>Aby aplikacja działała poprawnie, musisz uruchomić ją przez serwer deweloperski:</p>
+        <pre style="background: #eee; padding: 10px; display: inline-block;">npm run dev</pre>
+        <p>A następnie wejść pod adres: <a href="http://localhost:5173">http://localhost:5173</a></p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Usuń wiadomość o błędzie jeśli skrypt Reacta się załaduje
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.location.protocol !== 'file:') {
+          // React zajmie się renderowaniem w #root
+        } else {
+          console.error("Vite/React requires a web server. Running via file:// protocol is not supported.");
+        }
+      });
+    </script>
+  </body>
+</html>
